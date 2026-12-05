@@ -139,6 +139,10 @@
 
       <div id="practice-setup" class="card">
         <h2>Mulai latihan</h2>
+        <div class="identity-bar">
+          <p id="identity-display">Identitas belajar: belum diisi.</p>
+          <button class="btn btn-outline btn-sm" type="button" data-action="open-identity">Isi / ubah identitas</button>
+        </div>
         <p class="muted">Pilih cakupan soal. Enam belas soal tersedia, empat untuk setiap topik.</p>
         <fieldset class="mode-fieldset">
           <legend>Cakupan latihan</legend>
@@ -263,6 +267,30 @@
       <p class="footer-credit">Dikembangkan oleh <strong>Jinan Ramadhan Atallah</strong> (K3524086)<br>Pendidikan Teknik Informatika dan Komputer, FKIP UNS</p>
     </div>
   </footer>
+
+  <!-- Dialog identitas belajar -->
+  <dialog id="identity-dialog" class="identity-dialog" aria-labelledby="identity-title">
+    <form id="identity-form" class="identity-form" novalidate>
+      <div class="dialog-head">
+        <div>
+          <p class="eyebrow eyebrow-dark">Identitas Belajar</p>
+          <h2 id="identity-title">Siapa yang belajar?</h2>
+        </div>
+        <button class="icon-btn" type="button" data-action="skip-identity" aria-label="Tutup dialog identitas">&times;</button>
+      </div>
+      <p class="muted">Masukkan nama panggilan dan kode kelas (opsional). Data hanya disimpan di perangkat ini dan tidak dikirim ke server.</p>
+      <label class="text-row" for="identity-name">Nama panggilan
+        <input id="identity-name" type="text" maxlength="40" autocomplete="nickname" placeholder="Contoh: Sari">
+      </label>
+      <label class="text-row" for="identity-class">Kode kelas
+        <input id="identity-class" type="text" maxlength="20" autocomplete="off" placeholder="Contoh: X-1">
+      </label>
+      <div class="dialog-actions">
+        <button class="btn btn-outline" type="button" data-action="skip-identity">Lewati</button>
+        <button class="btn btn-primary" type="submit">Simpan identitas</button>
+      </div>
+    </form>
+  </dialog>
 
   <!-- Contoh flowchart (dipakai pada topik Flowchart) -->
   <template id="tpl-flowchart">

@@ -2,6 +2,8 @@
   'use strict';
 
   var STORAGE_KEY = 'sheetpintar-progress-v1';
+  var IDENTITY_KEY = 'sheetpintar-identity-v1';
+  var IDENTITY_DISMISS_KEY = 'sheetpintar-identity-dismissed-v1';
 
   var ALL_QUESTIONS = [];
   TOPICS.forEach(function (topic) {
@@ -11,6 +13,7 @@
   });
 
   var progress = loadProgress();
+  var identity = loadIdentity();
   var state = {
     view: 'beranda',
     activeTopic: null,
@@ -32,6 +35,94 @@
     } catch (e) {
       /* Penyimpanan lokal tidak tersedia: progres hanya berlaku selama halaman terbuka. */
     }
+  }
+
+  function loadIdentity() {
+    try {
+      var raw = localStorage.getItem(IDENTITY_KEY);
+      var obj = raw ? JSON.parse(raw) : {};
+      return {
+        name: String(obj.name || '').slice(0, 40),
+        classCode: String(obj.classCode || '').slice(0, 20)
+      };
+    } catch (e) {
+      return { name: '', classCode: '' };
+    }
+  }
+
+  function saveIdentity() {
+    try {
+      localStorage.setItem(IDENTITY_KEY, JSON.stringify(identity));
+    } catch (e) {
+      /* abaikan */
+    }
+  }
+
+  function identityLabel() {
+    if (identity.name && identity.classCode) { return identity.name + ' \u00b7 Kelas ' + identity.classCode; }
+    if (identity.name) { return identity.name; }
+    if (identity.classCode) { return 'Kelas ' + identity.classCode; }
+    return '';
+  }
+
+  function wasIdentityDismissed() {
+    try { return localStorage.getItem(IDENTITY_DISMISS_KEY) === '1'; } catch (e) { return false; }
+  }
+
+  function dismissIdentity() {
+    try { localStorage.setItem(IDENTITY_DISMISS_KEY, '1'); } catch (e) { /* abaikan */ }
+  }
+
+  function refreshIdentityUi() {
+    var display = $('#identity-display');
+    if (display) {
+      display.textContent = identityLabel()
+        ? 'Identitas belajar: ' + identityLabel() + '.'
+        : 'Identitas belajar: belum diisi.';
+    }
+    var nameInput = $('#identity-name');
+    var classInput = $('#identity-class');
+    if (nameInput) { nameInput.value = identity.name; }
+    if (classInput) { classInput.value = identity.classCode; }
+  }
+
+  function openIdentity() {
+    refreshIdentityUi();
+    var dlg = $('#identity-dialog');
+    if (!dlg) { return; }
+    if (!dlg.open) {
+      if (typeof dlg.showModal === 'function') {
+        try { dlg.showModal(); } catch (e) { dlg.setAttribute('open', ''); }
+      } else {
+        dlg.setAttribute('open', '');
+      }
+    }
+    var nameInput = $('#identity-name');
+    if (nameInput) { nameInput.focus(); }
+  }
+
+  function closeIdentity() {
+    var dlg = $('#identity-dialog');
+    if (!dlg) { return; }
+    if (typeof dlg.close === 'function' && dlg.open) {
+      dlg.close();
+    } else {
+      dlg.removeAttribute('open');
+    }
+  }
+
+  function saveIdentityFromForm() {
+    var nameInput = $('#identity-name');
+    var classInput = $('#identity-class');
+    identity = {
+      name: nameInput ? nameInput.value.trim().slice(0, 40) : '',
+      classCode: classInput ? classInput.value.trim().slice(0, 20) : ''
+    };
+    saveIdentity();
+    refreshIdentityUi();
+    closeIdentity();
+    if (state.view === 'rekap') { renderRekap(); }
+    if (state.quiz) { renderQuestion(); }
   }
 
   function $(selector, root) {
@@ -323,7 +414,8 @@
 
     quiz.innerHTML = '' +
       '<div class="quiz-top">' +
-        '<p class="quiz-meta">Soal ' + pos + ' dari ' + total + ' &middot; ' + esc(q.topicName) + '</p>' +
+        '<p class="quiz-meta">Soal ' + pos + ' dari ' + total + ' &middot; ' + esc(q.topicName) +
+          (identityLabel() ? ' &middot; ' + esc(identityLabel()) : '') + '</p>' +
         '<div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="' + total + '" aria-valuenow="' + state.quiz.index + '" aria-label="Kemajuan latihan">' +
           '<span style="width:' + pct + '%"></span>' +
         '</div>' +
@@ -422,11 +514,12 @@
       summary.hidden = false;
       summary.innerHTML = '' +
         '<p class="eyebrow eyebrow-dark">Hasil latihan</p>' +
-        '<h2>Sesi selesai</h2>' +
+        '<h2>Sesi selesai' + (identity.name ? ', ' + esc(identity.name) : '') + '</h2>' +
         '<div class="session-score">' +
           '<span class="session-value">' + correct + '/' + total + '</span>' +
           '<span class="session-label">jawaban benar (' + pct + '%)</span>' +
         '</div>' +
+        (identityLabel() ? '<p class="muted">Identitas belajar: ' + esc(identityLabel()) + '.</p>' : '') +
         '<p class="muted">Skor ini adalah umpan balik formatif, bukan peringkat. Rekap per topik membantu memilih materi yang perlu diulang.</p>' +
         '<div class="quiz-actions">' +
           '<button class="btn btn-outline" type="button" data-action="restart-practice">Atur ulang pilihan</button>' +
@@ -505,6 +598,8 @@
     }).join('');
 
     el.innerHTML = '' +
+      '<p class="identity-line">Identitas belajar: <strong>' + (identityLabel() ? esc(identityLabel()) : 'belum diisi') + '</strong> ' +
+        '<button class="btn btn-outline btn-sm" type="button" data-action="open-identity">Isi / ubah</button></p>' +
       '<div class="rekap-hero">' +
         '<div class="stat-card"><p class="stat-value">' + correctAll + '</p><p class="stat-label">Jawaban benar</p></div>' +
         '<div class="stat-card"><p class="stat-value">' + answeredAll + '</p><p class="stat-label">Soal dijawab</p></div>' +
@@ -537,13 +632,21 @@
   }
 
   function exportCsv() {
-    var lines = ['Topik,Kode soal,Soal,Percobaan,Hasil terbaik'];
+    var lines = ['Topik,Kode soal,Soal,Percobaan,Hasil terbaik,Nama panggilan,Kode kelas'];
     TOPICS.forEach(function (t) {
       t.questions.forEach(function (q) {
         var rec = progress[q.id];
         var attempts = rec ? rec.attempts : 0;
         var best = attempts === 0 ? 'Belum dicoba' : (rec.correct ? 'Benar' : 'Belum tepat');
-        lines.push([t.name, q.id, '"' + q.text.replace(/"/g, '""') + '"', attempts, best].join(','));
+        lines.push([
+          t.name,
+          q.id,
+          '"' + q.text.replace(/"/g, '""') + '"',
+          attempts,
+          best,
+          '"' + identity.name.replace(/"/g, '""') + '"',
+          '"' + identity.classCode.replace(/"/g, '""') + '"'
+        ].join(','));
       });
     });
     try {
@@ -635,6 +738,13 @@
       case 'print-page':
         printPage();
         break;
+      case 'open-identity':
+        openIdentity();
+        break;
+      case 'skip-identity':
+        dismissIdentity();
+        closeIdentity();
+        break;
     }
   });
 
@@ -654,9 +764,28 @@
     }
   });
 
+  var identityForm = $('#identity-form');
+  if (identityForm) {
+    identityForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      saveIdentityFromForm();
+    });
+  }
+
+  var identityDialog = $('#identity-dialog');
+  if (identityDialog) {
+    identityDialog.addEventListener('cancel', function () {
+      dismissIdentity();
+    });
+  }
+
   /* ---------- Inisialisasi ---------- */
 
   renderHomeTopics();
   renderTopicGrid();
   populateTopicSelect();
+  refreshIdentityUi();
+  if (!identity.name && !identity.classCode && !wasIdentityDismissed()) {
+    setTimeout(openIdentity, 300);
+  }
 })();
