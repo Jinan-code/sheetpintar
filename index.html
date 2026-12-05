@@ -4,7 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="SheetPintar - media pembelajaran interaktif berbasis lembar kerja digital untuk materi Berpikir Komputasional kelas X: logika, flowchart, tipe data, dan variabel.">
+  <meta name="theme-color" content="#14324f">
   <title>SheetPintar - Media Pembelajaran Berpikir Komputasional Kelas X</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -150,7 +152,7 @@
       </div>
 
       <div id="practice-quiz" class="card" aria-live="polite" hidden></div>
-      <div id="practice-summary" class="card" hidden></div>
+      <div id="practice-summary" class="card" role="status" aria-live="polite" hidden></div>
     </section>
 
     <!-- REKAP -->
@@ -226,6 +228,15 @@
           <h2>Data dan privasi</h2>
           <p>Progres latihan disimpan pada penyimpanan lokal peramban perangkat yang digunakan. Tombol <strong>Atur ulang progres</strong> pada halaman Rekap menghapus data tersebut. Tidak ada data yang dikirim ke server dan tidak ada nama siswa yang diminta.</p>
         </article>
+
+        <article class="material-card">
+          <h2>Berkas pendukung</h2>
+          <p>Workbook <code>.xlsx</code> berisi materi, latihan dengan skor otomatis, rekap, dan panduan guru. Dapat dipakai saat koneksi internet terbatas.</p>
+          <div class="toolbar-row">
+            <a class="btn btn-outline btn-sm" href="SheetPintar_Workbook.xlsx" download>Unduh workbook (.xlsx)</a>
+            <button class="btn btn-outline btn-sm" type="button" data-action="print-page">Cetak halaman</button>
+          </div>
+        </article>
       </div>
     </section>
 
@@ -233,7 +244,7 @@
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <p><strong>SheetPintar</strong> &middot; Prototipe media pembelajaran Informatika kelas X</p>
+      <p><strong>SheetPintar</strong> &middot; Prototipe media pembelajaran Informatika kelas X &middot; <a href="SheetPintar_Workbook.xlsx" download>Workbook offline (.xlsx)</a></p>
       <p>Dirancang sebagai pendamping praktik, diskusi, dan tutor sebaya. Data latihan tersimpan lokal di perangkat ini.</p>
     </div>
   </footer>

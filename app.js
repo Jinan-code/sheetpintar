@@ -55,6 +55,19 @@
       .replace(/'/g, '&#39;');
   }
 
+  function topicStats(topic) {
+    var answered = 0;
+    var correct = 0;
+    topic.questions.forEach(function (q) {
+      var rec = progress[q.id];
+      if (rec && rec.attempts > 0) {
+        answered += 1;
+        if (rec.correct) { correct += 1; }
+      }
+    });
+    return { answered: answered, correct: correct, total: topic.questions.length };
+  }
+
   function shuffle(list) {
     var arr = list.slice();
     for (var i = arr.length - 1; i > 0; i--) {
@@ -84,6 +97,9 @@
     });
     if (view === 'rekap') {
       renderRekap();
+    }
+    if (view === 'materi') {
+      renderTopicGrid();
     }
     if (view === 'latihan') {
       renderPractice();
@@ -123,11 +139,16 @@
     var grid = $('#topic-grid');
     if (!grid) { return; }
     grid.innerHTML = TOPICS.map(function (t, i) {
+      var stats = topicStats(t);
+      var badge = stats.answered
+        ? '<p class="topic-progress">' + stats.correct + '/' + stats.total + ' benar &middot; ' + stats.answered + ' dijawab</p>'
+        : '<p class="topic-progress topic-progress-empty">Belum dicoba</p>';
       return '' +
         '<article class="topic-card">' +
           '<p class="topic-index">Topik ' + (i + 1) + '</p>' +
           '<h2>' + esc(t.name) + '</h2>' +
           '<p>' + esc(t.short) + '</p>' +
+          badge +
           '<button class="btn btn-outline btn-sm" type="button" data-topic="' + t.id + '">Buka materi <span aria-hidden="true">&rarr;</span></button>' +
         '</article>';
     }).join('');
@@ -267,7 +288,7 @@
     return state.quiz.queue[state.quiz.index];
   }
 
-  function renderQuestion() {
+  function renderQuestion(focusTarget) {
     var quiz = $('#practice-quiz');
     if (!quiz || !state.quiz) { return; }
 
@@ -307,17 +328,25 @@
           '<span style="width:' + pct + '%"></span>' +
         '</div>' +
       '</div>' +
-      '<h2 class="question-text">' + esc(q.text) + '</h2>' +
+      '<h2 class="question-text" tabindex="-1">' + esc(q.text) + '</h2>' +
       '<p class="hint">Pilih jawaban yang paling sesuai.</p>' +
       '<fieldset class="options">' +
         '<legend class="sr-only">Pilihan jawaban</legend>' +
         optionsHtml +
       '</fieldset>' +
-      '<div id="feedback" class="feedback-slot" aria-live="polite"></div>' +
+      '<div id="feedback" class="feedback-slot" tabindex="-1" aria-live="polite"></div>' +
       '<div class="quiz-actions">' + actions + '</div>';
 
     if (state.quiz.checked) {
       renderFeedback(q);
+    }
+
+    if (focusTarget === 'feedback') {
+      var fb = $('#feedback');
+      if (fb) { fb.focus(); }
+    } else if (focusTarget === 'question') {
+      var heading = $('.question-text');
+      if (heading) { heading.focus(); }
     }
   }
 
@@ -367,7 +396,7 @@
     if (correct) { state.quiz.sessionCorrect += 1; }
     recordProgress(q, correct);
     state.quiz.checked = true;
-    renderQuestion();
+    renderQuestion('feedback');
   }
 
   function nextQuestion() {
@@ -375,7 +404,7 @@
     state.quiz.index += 1;
     state.quiz.selected = null;
     state.quiz.checked = false;
-    renderQuestion();
+    renderQuestion('question');
   }
 
   function finishPractice() {
@@ -456,6 +485,25 @@
         '</tr>';
     }).join('');
 
+    var detailRows = TOPICS.map(function (t) {
+      return t.questions.map(function (q, qi) {
+        var rec = progress[q.id];
+        var cls = 'status-none';
+        var label = 'Belum dicoba';
+        if (rec && rec.attempts > 0) {
+          cls = rec.correct ? 'status-good' : 'status-bad';
+          label = rec.correct ? 'Benar' : 'Belum tepat';
+        }
+        return '' +
+          '<tr>' +
+            '<th scope="row">' + esc(t.name) + '</th>' +
+            '<td>Soal ' + (qi + 1) + '</td>' +
+            '<td>' + esc(q.text) + '</td>' +
+            '<td><span class="status-pill ' + cls + '">' + label + '</span></td>' +
+          '</tr>';
+      }).join('');
+    }).join('');
+
     el.innerHTML = '' +
       '<div class="rekap-hero">' +
         '<div class="stat-card"><p class="stat-value">' + correctAll + '</p><p class="stat-label">Jawaban benar</p></div>' +
@@ -469,11 +517,52 @@
           '<tbody>' + tableRows + '</tbody>' +
         '</table>' +
       '</div>' +
-      '<p class="callout callout-note"><strong>Catatan:</strong> Rekap ini tersimpan di perangkat ini saja dan tidak menampilkan nama siswa. Gunakan tombol di bawah untuk memulai latihan atau mengatur ulang data.</p>' +
+      '<details class="detail-card">' +
+        '<summary>Rincian per soal (16 soal)</summary>' +
+        '<div class="table-scroll">' +
+          '<table>' +
+            '<caption>Status tiap soal berdasarkan hasil terbaik</caption>' +
+            '<thead><tr><th scope="col">Topik</th><th scope="col">No</th><th scope="col">Pertanyaan</th><th scope="col">Status</th></tr></thead>' +
+            '<tbody>' + detailRows + '</tbody>' +
+          '</table>' +
+        '</div>' +
+      '</details>' +
+      '<p class="callout callout-note"><strong>Catatan:</strong> Rekap ini tersimpan di perangkat ini saja dan tidak menampilkan nama siswa. Unduhan CSV berisi ringkasan yang sama untuk diolah guru.</p>' +
       '<div class="rekap-actions">' +
         '<button class="btn btn-primary" type="button" data-action="start-mixed">Latihan campuran</button>' +
+        '<button class="btn btn-outline" type="button" data-action="export-csv">Unduh rekap (CSV)</button>' +
+        '<button class="btn btn-outline" type="button" data-action="print-page">Cetak halaman</button>' +
         '<button class="btn btn-outline" type="button" data-action="reset-progress">Atur ulang progres</button>' +
       '</div>';
+  }
+
+  function exportCsv() {
+    var lines = ['Topik,Kode soal,Soal,Percobaan,Hasil terbaik'];
+    TOPICS.forEach(function (t) {
+      t.questions.forEach(function (q) {
+        var rec = progress[q.id];
+        var attempts = rec ? rec.attempts : 0;
+        var best = attempts === 0 ? 'Belum dicoba' : (rec.correct ? 'Benar' : 'Belum tepat');
+        lines.push([t.name, q.id, '"' + q.text.replace(/"/g, '""') + '"', attempts, best].join(','));
+      });
+    });
+    try {
+      var blob = new Blob(['\uFEFF' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = 'sheetpintar-rekap.csv';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+    } catch (e) {
+      window.alert('Peramban ini tidak mendukung unduhan CSV.');
+    }
+  }
+
+  function printPage() {
+    if (typeof window.print === 'function') { window.print(); }
   }
 
   /* ---------- Event ---------- */
@@ -539,6 +628,12 @@
           saveProgress();
           renderRekap();
         }
+        break;
+      case 'export-csv':
+        exportCsv();
+        break;
+      case 'print-page':
+        printPage();
         break;
     }
   });

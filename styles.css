@@ -797,6 +797,66 @@ tbody th { font-weight: 700; color: var(--navy); }
 .footer-inner p { margin: 0; }
 .footer-inner strong { color: var(--navy); }
 
+/* ---------- Pelengkap ---------- */
+
+code {
+  background: #eef3f7;
+  border-radius: 5px;
+  padding: 1px 5px;
+  font-family: "Cascadia Code", Consolas, "Courier New", monospace;
+  font-size: 0.9em;
+}
+
+.topic-progress {
+  align-self: flex-start;
+  margin: 0;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--teal-soft);
+  color: var(--teal);
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+.topic-progress-empty { background: #eef3f7; color: var(--muted); }
+
+.toolbar-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
+
+.detail-card {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  margin: 14px 0;
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+.detail-card summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 16px 20px;
+  font-weight: 800;
+  color: var(--navy);
+  cursor: pointer;
+  list-style: none;
+}
+.detail-card summary::-webkit-details-marker { display: none; }
+.detail-card summary::after { content: "+"; color: var(--teal); font-size: 1.2rem; font-weight: 800; }
+.detail-card[open] summary::after { content: "-"; }
+.detail-card summary:hover { background: #f7fafc; }
+.detail-card summary:focus-visible { outline: none; box-shadow: inset var(--ring); }
+.detail-card .table-scroll { border: 0; border-top: 1px solid var(--line); border-radius: 0; margin: 0; }
+.detail-card table { min-width: 640px; }
+
+.question-text:focus-visible,
+.feedback:focus-visible {
+  outline: 3px solid rgba(15, 118, 110, 0.5);
+  outline-offset: 4px;
+  border-radius: 8px;
+}
+
+.footer-inner a { color: var(--teal); font-weight: 700; }
+
 /* ---------- Responsif ---------- */
 
 @media (max-width: 900px) {
