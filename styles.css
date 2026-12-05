@@ -796,6 +796,9 @@ tbody th { font-weight: 700; color: var(--navy); }
 }
 .footer-inner p { margin: 0; }
 .footer-inner strong { color: var(--navy); }
+.footer-about { max-width: 720px; }
+.footer-about p + p { margin-top: 4px; }
+.footer-credit { text-align: right; }
 
 /* ---------- Pelengkap ---------- */
 
@@ -820,6 +823,18 @@ code {
 .topic-progress-empty { background: #eef3f7; color: var(--muted); }
 
 .toolbar-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
+
+.identity-list { display: grid; gap: 8px; margin: 0; }
+.identity-list > div {
+  display: grid;
+  grid-template-columns: 160px 1fr;
+  gap: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px dashed var(--line);
+}
+.identity-list > div:last-child { padding-bottom: 0; border-bottom: 0; }
+.identity-list dt { font-weight: 800; color: var(--navy); font-size: 0.85rem; }
+.identity-list dd { margin: 0; font-size: 0.95rem; }
 
 .detail-card {
   background: #fff;
@@ -880,6 +895,8 @@ code {
   .question-text { font-size: 1.08rem; }
   .option-flag { display: none; }
   .rekap-actions .btn { width: 100%; }
+  .identity-list > div { grid-template-columns: 1fr; gap: 2px; }
+  .footer-credit { text-align: left; }
 }
 
 @media (prefers-reduced-motion: reduce) {
