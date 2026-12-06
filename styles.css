@@ -701,98 +701,6 @@ button {
 #view-topik[data-topic="logika"] .topic-hero { --topic-color: #14324f; --topic-color-dark: #0e2438; }
 #view-topik[data-topic="flowchart"] .topic-hero { --topic-color: #0f766e; --topic-color-dark: #0b5c56; }
 #view-topik[data-topic="tipe-data"] .topic-hero { --topic-color: #b54708; --topic-color-dark: #92400e; }
-#view-topik[data-topic="variabel"] .topic-hero { --topic-color: #7c2d12; --topic-color-dark: #991b1b; }
-
-/* Material cards enhancement */
-.material-card {
-  background: #fff;
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  padding: 26px 28px;
-  margin: 16px 0;
-  box-shadow: var(--shadow-sm);
-  transition: box-shadow 0.2s ease, border-color 0.2s ease;
-}
-.material-card:hover {
-  box-shadow: var(--shadow);
-  border-color: var(--teal);
-}
-.material-card h2 {
-  margin: 0 0 16px;
-  font-size: 1.18rem;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  position: relative;
-}
-.material-card h2::before {
-  content: "";
-  flex: 0 0 auto;
-  width: 6px;
-  height: 24px;
-  border-radius: 3px;
-  background: var(--topic-color, var(--teal));
-}
-
-/* ---------- Detail topik ---------- */
-
-.back-row {
-  margin: 24px 0 10px;
-}
-
-.topic-hero {
-  background: var(--navy);
-  color: #fff;
-  border-radius: var(--radius-lg);
-  padding: 28px 30px;
-  margin-bottom: 16px;
-}
-.topic-hero h1 {
-  color: #fff;
-  margin: 0.3rem 0 0.4rem;
-  font-size: clamp(1.5rem, 2.6vw, 2rem);
-}
-.topic-hero p {
-  color: #d9e6ee;
-  margin: 0;
-}
-.topic-hero .eyebrow {
-  color: #cfe6e3;
-}
-
-.material-card {
-  background: #fff;
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  padding: 24px 26px;
-  margin: 14px 0;
-  box-shadow: var(--shadow-sm);
-}
-.material-card h2 {
-  margin: 0 0 14px;
-  font-size: 1.15rem;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-.material-card h2::before {
-  content: '';
-  flex: 0 0 auto;
-  width: 8px;
-  height: 22px;
-  border-radius: 3px;
-  background: var(--teal);
-}
-
-.concept-list,
-.mistake-list,
-.plain-list {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  display: grid;
-  gap: 11px;
-}
 .concept-list li {
   padding-left: 16px;
   border-left: 3px solid var(--teal-soft);
@@ -1353,6 +1261,75 @@ tbody th {
 .guide-grid .material-card h2 {
   font-size: 1.02rem;
 }
+
+/* ---------- Enhanced material-card with topic colors ---------- */
+
+.material-card {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 26px 28px;
+  margin: 16px 0;
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow 0.2s ease, border-color 0.2s ease;
+}
+.material-card:hover {
+  box-shadow: var(--shadow);
+  border-color: var(--topic-color, var(--teal));
+}
+.material-card h2 {
+  margin: 0 0 16px;
+  font-size: 1.18rem;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  position: relative;
+}
+.material-card h2::before {
+  content: "";
+  flex: 0 0 auto;
+  width: 6px;
+  height: 24px;
+  border-radius: 3px;
+  background: var(--topic-color, var(--teal));
+}
+
+/* Topic color variants for material-card in detail view */
+#view-topik[data-topic="logika"] .material-card { --topic-color: #14324f; }
+#view-topik[data-topic="flowchart"] .material-card { --topic-color: #0f766e; }
+#view-topik[data-topic="tipe-data"] .material-card { --topic-color: #b54708; }
+#view-topik[data-topic="variabel"] .material-card { --topic-color: #7c2d12; }
+
+/* ---------- Chip cards (beranda) with topic colors ---------- */
+
+.chip-card {
+  --topic-color: var(--teal);
+  --topic-bg: var(--teal-soft);
+}
+.chip-card[data-topic="logika"] { --topic-color: #14324f; --topic-bg: #e8edf2; }
+.chip-card[data-topic="flowchart"] { --topic-color: #0f766e; --topic-bg: #e4f2f0; }
+.chip-card[data-topic="tipe-data"] { --topic-color: #b54708; --topic-bg: #fef3e2; }
+.chip-card[data-topic="variabel"] { --topic-color: #7c2d12; --topic-bg: #fef2f2; }
+.chip-num {
+  background: var(--topic-bg);
+  color: var(--topic-color);
+}
+.chip-card:hover {
+  border-color: var(--topic-color);
+}
+
+/* ---------- Bantuan (guide-grid) cards with topic colors ---------- */
+
+.guide-grid .material-card {
+  --topic-color: var(--teal);
+}
+.guide-grid .material-card:nth-child(1) { --topic-color: #14324f; }
+.guide-grid .material-card:nth-child(2) { --topic-color: #0f766e; }
+.guide-grid .material-card:nth-child(3) { --topic-color: #b54708; }
+.guide-grid .material-card:nth-child(4) { --topic-color: #7c2d12; }
+.guide-grid .material-card:nth-child(5) { --topic-color: #0f766e; }
+.guide-grid .material-card:nth-child(6) { --topic-color: #14324f; }
+.guide-grid .material-card:nth-child(7) { --topic-color: #b54708; }
 
 /* ---------- Footer ---------- */
 
