@@ -261,7 +261,7 @@
       return '' +
         '<div class="home-progress-row">' +
           '<span class="home-progress-name">' + esc(r.topic.name) + '</span>' +
-          '<span class="home-progress-status">' + status + '</span>' +
+          '<span class="home-progress-status"> ' + status + '</span>' +
         '</div>';
     }).join('');
 
