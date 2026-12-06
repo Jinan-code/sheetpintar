@@ -87,10 +87,12 @@
 
     var homeDisplay = $('#home-identity-display');
     if (homeDisplay) {
-      homeDisplay.textContent = identity.name ? 'Halo, ' + identity.name + '.' : 'Belum diisi.';
+      homeDisplay.textContent = identityLabel() ? identityLabel() + '.' : 'Belum diisi.';
     }
     var homeNameInput = $('#home-identity-name');
     if (homeNameInput) { homeNameInput.value = identity.name; }
+    var homeClassInput = $('#home-identity-class');
+    if (homeClassInput) { homeClassInput.value = identity.classCode; }
   }
 
   function openIdentity() {
@@ -784,9 +786,10 @@
     homeIdentityForm.addEventListener('submit', function (e) {
       e.preventDefault();
       var nameInput = $('#home-identity-name');
+      var classInput = $('#home-identity-class');
       identity = {
         name: nameInput ? nameInput.value.trim().slice(0, 40) : '',
-        classCode: identity.classCode || ''
+        classCode: classInput ? classInput.value.trim().slice(0, 20) : ''
       };
       saveIdentity();
       refreshIdentityUi();
