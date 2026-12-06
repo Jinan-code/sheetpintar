@@ -85,12 +85,12 @@
     if (nameInput) { nameInput.value = identity.name; }
     if (classInput) { classInput.value = identity.classCode; }
 
-    var homeDisplay = $('#home-identity-display');
-    if (homeDisplay) {
-      homeDisplay.textContent = identity.name ? 'Halo, ' + identity.name + '.' : 'Belum diisi.';
+    var guruDisplay = $('#guru-identity-display');
+    if (guruDisplay) {
+      guruDisplay.textContent = identity.name ? 'Halo, ' + identity.name + '.' : 'Belum diisi.';
     }
-    var homeNameInput = $('#home-identity-name');
-    if (homeNameInput) { homeNameInput.value = identity.name; }
+    var guruNameInput = $('#guru-identity-name');
+    if (guruNameInput) { guruNameInput.value = identity.name; }
   }
 
   function openIdentity() {
@@ -779,11 +779,11 @@
     });
   }
 
-  var homeIdentityForm = $('#home-identity-form');
-  if (homeIdentityForm) {
-    homeIdentityForm.addEventListener('submit', function (e) {
+  var guruIdentityForm = $('#guru-identity-form');
+  if (guruIdentityForm) {
+    guruIdentityForm.addEventListener('submit', function (e) {
       e.preventDefault();
-      var nameInput = $('#home-identity-name');
+      var nameInput = $('#guru-identity-name');
       identity = {
         name: nameInput ? nameInput.value.trim().slice(0, 40) : '',
         classCode: identity.classCode || ''
