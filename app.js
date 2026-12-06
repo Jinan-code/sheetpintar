@@ -433,38 +433,34 @@
 
   function renderTopicGrid() {
     var grid = $('#topic-grid');
-    if (!grid) {
-      return;
-    }
+    if (!grid) { return; }
+    var icons = {
+      logika: '&#x2200;',
+      flowchart: '&#x25B6;&#x25C0;',
+      'tipe-data': '&#x1D465;',
+      variabel: 'x = y'
+    };
     grid.innerHTML = TOPICS.map(function (t, i) {
       var stats = topicStats(t);
       var badge = stats.answered
-        ? '<p class="topic-progress">' +
-          stats.correct +
-          '/' +
-          stats.total +
-          ' benar &middot; ' +
-          stats.answered +
-          ' dijawab</p>'
-        : '<p class="topic-progress topic-progress-empty">Belum dicoba</p>';
-      return (
-        '' +
-        '<article class="topic-card">' +
-        '<p class="topic-index">Topik ' +
-        (i + 1) +
-        '</p>' +
-        '<h2>' +
-        esc(t.name) +
-        '</h2>' +
-        '<p>' +
-        esc(t.short) +
-        '</p>' +
-        badge +
-        '<button class="btn btn-outline btn-sm" type="button" data-topic="' +
-        t.id +
-        '">Buka materi <span aria-hidden="true">&rarr;</span></button>' +
-        '</article>'
-      );
+        ? '<span class="topic-progress">' + stats.correct + '/' + stats.total + ' benar</span>'
+        : '<span class="topic-progress topic-progress-empty">Belum dicoba</span>';
+      var iconHtml = icons[t.id] || '&#x1F4D8;';
+      return '' +
+        '<article class="topic-card" data-topic="' + t.id + '">' +
+        '<div class="topic-card-header">' +
+          '<div class="topic-icon" aria-hidden="true">' + iconHtml + '</div>' +
+          '<div>' +
+            '<p class="topic-index">Topik ' + (i + 1) + '</p>' +
+            '<h2>' + esc(t.name) + '</h2>' +
+          '</div>' +
+        '</div>' +
+        '<p>' + esc(t.short) + '</p>' +
+        '<div class="topic-card-footer">' +
+          badge +
+          '<button class="btn btn-outline topic-btn" type="button" data-topic="' + t.id + '">Buka <span aria-hidden="true">&rarr;</span></button>' +
+        '</div>' +
+        '</article>';
     }).join('');
   }
 
