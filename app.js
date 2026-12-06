@@ -85,10 +85,6 @@
     if (nameInput) { nameInput.value = identity.name; }
     if (classInput) { classInput.value = identity.classCode; }
 
-    var homeDisplay = $('#home-identity-display');
-    if (homeDisplay) {
-      homeDisplay.textContent = identityLabel() ? identityLabel() + '.' : 'Belum diisi.';
-    }
     var homeNameInput = $('#home-identity-name');
     if (homeNameInput) { homeNameInput.value = identity.name; }
     var homeClassInput = $('#home-identity-class');
