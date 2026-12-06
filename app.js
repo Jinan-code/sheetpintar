@@ -84,6 +84,13 @@
     var classInput = $('#identity-class');
     if (nameInput) { nameInput.value = identity.name; }
     if (classInput) { classInput.value = identity.classCode; }
+
+    var homeDisplay = $('#home-identity-display');
+    if (homeDisplay) {
+      homeDisplay.textContent = identity.name ? 'Halo, ' + identity.name + '.' : 'Belum diisi.';
+    }
+    var homeNameInput = $('#home-identity-name');
+    if (homeNameInput) { homeNameInput.value = identity.name; }
   }
 
   function openIdentity() {
@@ -769,6 +776,22 @@
     identityForm.addEventListener('submit', function (e) {
       e.preventDefault();
       saveIdentityFromForm();
+    });
+  }
+
+  var homeIdentityForm = $('#home-identity-form');
+  if (homeIdentityForm) {
+    homeIdentityForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var nameInput = $('#home-identity-name');
+      identity = {
+        name: nameInput ? nameInput.value.trim().slice(0, 40) : '',
+        classCode: identity.classCode || ''
+      };
+      saveIdentity();
+      refreshIdentityUi();
+      if (state.view === 'rekap') { renderRekap(); }
+      if (state.quiz) { renderQuestion(); }
     });
   }
 
