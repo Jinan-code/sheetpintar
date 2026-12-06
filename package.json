@@ -7,13 +7,20 @@
     "lint": "eslint app.js data.js",
     "format": "prettier --write app.js data.js styles.css index.html",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "test:e2e": "playwright test",
+    "test:e2e:headed": "playwright test --headed",
+    "serve": "serve .",
+    "prepare": "husky install"
   },
   "devDependencies": {
+    "@playwright/test": "^1.65.2",
     "eslint": "^8.57.0",
     "eslint-config-prettier": "^10.1.9",
+    "husky": "^9.0.11",
     "jsdom": "^24.0.0",
     "prettier": "^3.2.5",
+    "serve": "^14.2.1",
     "vitest": "^1.4.0"
   },
   "type": "module"
