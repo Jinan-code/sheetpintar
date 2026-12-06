@@ -1,360 +1,556 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="id">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="SheetPintar - media pembelajaran interaktif berbasis lembar kerja digital untuk materi Berpikir Komputasional kelas X: logika, flowchart, tipe data, dan variabel.">
-  <meta name="theme-color" content="#14324f">
-  <title>SheetPintar - Media Pembelajaran Berpikir Komputasional Kelas X</title>
-  <link rel="icon" type="image/svg+xml" href="favicon.svg">
-  <link rel="stylesheet" href="styles.css">
-</head>
-<body>
-  <a class="skip-link" href="#main">Lewati ke konten utama</a>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="SheetPintar - media pembelajaran interaktif berbasis lembar kerja digital untuk materi Berpikir Komputasional kelas X: logika, flowchart, tipe data, dan variabel."
+    />
+    <meta name="theme-color" content="#14324f" />
+    <title>SheetPintar - Media Pembelajaran Berpikir Komputasional Kelas X</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="favicon.svg" />
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:title"
+      content="SheetPintar - Media Pembelajaran Berpikir Komputasional Kelas X"
+    />
+    <meta
+      property="og:description"
+      content="Lembar kerja digital interaktif untuk logika, flowchart, tipe data, dan variabel. Latihan formatif dengan umpan balik dan rekap progres."
+    />
+    <meta property="og:image" content="favicon.svg" />
+    <meta property="og:url" content="https://jinan-code.github.io/sheetpintar/" />
+    <meta name="twitter:card" content="summary" />
+    <meta
+      name="twitter:title"
+      content="SheetPintar - Media Pembelajaran Berpikir Komputasional Kelas X"
+    />
+    <meta
+      name="twitter:description"
+      content="Lembar kerja digital interaktif untuk logika, flowchart, tipe data, dan variabel."
+    />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "SheetPintar",
+        "description": "Media pembelajaran interaktif Berpikir Komputasional kelas X",
+        "applicationCategory": "EducationalApplication",
+        "operatingSystem": "Web",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "IDR" },
+        "url": "https://jinan-code.github.io/sheetpintar/"
+      }
+    </script>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Lewati ke konten utama</a>
 
-  <header class="site-header">
-    <div class="header-inner container">
-      <button class="brand" type="button" data-nav="beranda" aria-label="SheetPintar - kembali ke beranda">
-        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
-          <rect x="2" y="2" width="13" height="13" rx="3" fill="#14324f"></rect>
-          <rect x="17" y="2" width="13" height="13" rx="3" fill="#0f766e"></rect>
-          <rect x="2" y="17" width="13" height="13" rx="3" fill="#0f766e"></rect>
-          <rect x="17" y="17" width="13" height="13" rx="3" fill="#f7c948"></rect>
-        </svg>
-        <span>
-          <span class="brand-name">SheetPintar</span>
-          <span class="brand-sub">Informatika Kelas X</span>
-        </span>
-      </button>
+    <header class="site-header">
+      <div class="header-inner container">
+        <button
+          class="brand"
+          type="button"
+          data-nav="beranda"
+          aria-label="SheetPintar - kembali ke beranda"
+        >
+          <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+            <rect x="2" y="2" width="13" height="13" rx="3" fill="#14324f"></rect>
+            <rect x="17" y="2" width="13" height="13" rx="3" fill="#0f766e"></rect>
+            <rect x="2" y="17" width="13" height="13" rx="3" fill="#0f766e"></rect>
+            <rect x="17" y="17" width="13" height="13" rx="3" fill="#f7c948"></rect>
+          </svg>
+          <span>
+            <span class="brand-name">SheetPintar</span>
+            <span class="brand-sub">Informatika Kelas X</span>
+          </span>
+        </button>
 
-      <nav class="main-nav" aria-label="Navigasi utama">
-        <button class="nav-btn" type="button" data-nav="beranda" aria-current="page">Beranda</button>
-        <button class="nav-btn" type="button" data-nav="materi">Materi</button>
-        <button class="nav-btn" type="button" data-nav="latihan">Latihan</button>
-        <button class="nav-btn" type="button" data-nav="rekap">Rekap</button>
-        <button class="nav-btn" type="button" data-nav="guru">Bantuan</button>
-      </nav>
+        <nav class="main-nav" aria-label="Navigasi utama">
+          <button class="nav-btn" type="button" data-nav="beranda" aria-current="page">
+            Beranda
+          </button>
+          <button class="nav-btn" type="button" data-nav="materi">Materi</button>
+          <button class="nav-btn" type="button" data-nav="latihan">Latihan</button>
+          <button class="nav-btn" type="button" data-nav="rekap">Rekap</button>
+          <button class="nav-btn" type="button" data-nav="guru">Bantuan</button>
+        </nav>
 
-      <div class="header-identity" id="header-identity">
-        <button class="btn btn-outline btn-sm" type="button" data-action="open-identity">Isi nama</button>
+        <div class="header-identity" id="header-identity">
+          <button class="btn btn-outline btn-sm" type="button" data-action="open-identity">
+            Isi nama
+          </button>
+        </div>
       </div>
-    </div>
-  </header>
+    </header>
 
-  <main id="main" class="container" tabindex="-1">
-
-    <!-- BERANDA -->
-    <section id="view-beranda" class="view" aria-labelledby="beranda-title">
-      <div class="hero">
-        <div class="hero-text">
-          <p class="eyebrow">Berpikir Komputasional &middot; SMA Kelas X</p>
-          <h1 id="beranda-title">Belajar logika, flowchart, tipe data, dan variabel secara bertahap.</h1>
-          <p>SheetPintar adalah lembar kerja digital interaktif yang mendampingi praktik Informatika: ringkasan konsep, contoh bertahap, latihan, umpan balik dengan alasan, dan rekap topik yang perlu diulang.</p>
-          <div class="hero-actions">
-            <button class="btn btn-primary" type="button" data-nav="materi">Mulai belajar</button>
-            <button class="btn btn-ghost" type="button" data-nav="latihan">Latihan langsung</button>
+    <main id="main" class="container" tabindex="-1">
+      <!-- BERANDA -->
+      <section id="view-beranda" class="view" aria-labelledby="beranda-title">
+        <div class="hero">
+          <div class="hero-text">
+            <p class="eyebrow">Berpikir Komputasional &middot; SMA Kelas X</p>
+            <h1 id="beranda-title">
+              Belajar logika, flowchart, tipe data, dan variabel secara bertahap.
+            </h1>
+            <p>
+              SheetPintar adalah lembar kerja digital interaktif yang mendampingi praktik
+              Informatika: ringkasan konsep, contoh bertahap, latihan, umpan balik dengan alasan,
+              dan rekap topik yang perlu diulang.
+            </p>
+            <div class="hero-actions">
+              <button class="btn btn-primary" type="button" data-nav="materi">Mulai belajar</button>
+              <button class="btn btn-ghost" type="button" data-nav="latihan">
+                Latihan langsung
+              </button>
+            </div>
+            <p class="hero-note">
+              Skor dipakai sebagai umpan balik formatif, bukan peringkat publik.
+            </p>
           </div>
-          <p class="hero-note">Skor dipakai sebagai umpan balik formatif, bukan peringkat publik.</p>
+          <div class="hero-card">
+            <p class="hero-card-title">Alur belajar</p>
+            <ol class="mini-flow">
+              <li><span class="step-num">1</span> Baca konsep</li>
+              <li><span class="step-num">2</span> Amati contoh</li>
+              <li><span class="step-num">3</span> Kerjakan latihan</li>
+              <li><span class="step-num">4</span> Baca umpan balik</li>
+              <li><span class="step-num">5</span> Lihat rekap</li>
+            </ol>
+          </div>
         </div>
-        <div class="hero-card">
-          <p class="hero-card-title">Alur belajar</p>
-          <ol class="mini-flow">
-            <li><span class="step-num">1</span> Baca konsep</li>
-            <li><span class="step-num">2</span> Amati contoh</li>
-            <li><span class="step-num">3</span> Kerjakan latihan</li>
-            <li><span class="step-num">4</span> Baca umpan balik</li>
-            <li><span class="step-num">5</span> Lihat rekap</li>
-          </ol>
-        </div>
-      </div>
 
-      <section class="home-section" aria-labelledby="home-progress-title">
-        <div class="card">
-          <h2 id="home-progress-title">Ringkasan progres</h2>
-          <div id="home-progress"></div>
-        </div>
+        <section class="home-section" aria-labelledby="home-progress-title">
+          <div class="card">
+            <h2 id="home-progress-title">Ringkasan progres</h2>
+            <div id="home-progress"></div>
+          </div>
+        </section>
+
+        <section class="home-section" aria-labelledby="home-topics-title">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow eyebrow-dark">Empat topik inti</p>
+              <h2 id="home-topics-title">Pilih topik yang ingin dipelajari</h2>
+            </div>
+            <button class="btn btn-outline btn-sm" type="button" data-nav="materi">
+              Lihat semua materi
+            </button>
+          </div>
+          <div id="home-topics" class="chip-grid"></div>
+        </section>
+
+        <section class="home-section" aria-labelledby="how-title">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow eyebrow-dark">Cara kerja</p>
+              <h2 id="how-title">Satu alur yang konsisten di setiap topik</h2>
+            </div>
+          </div>
+          <div class="how-grid">
+            <article class="how-card">
+              <span class="how-num">1</span>
+              <h3>Baca konsep</h3>
+              <p>Ringkasan singkat, istilah penting, dan kesalahan umum yang perlu diantisipasi.</p>
+            </article>
+            <article class="how-card">
+              <span class="how-num">2</span>
+              <h3>Amati contoh</h3>
+              <p>
+                Langkah demi langkah, termasuk flowchart, agar hubungan antarlangkah terlihat jelas.
+              </p>
+            </article>
+            <article class="how-card">
+              <span class="how-num">3</span>
+              <h3>Kerjakan latihan</h3>
+              <p>Soal pilihan ganda per topik atau campuran. Jawaban benar menambah 1 poin.</p>
+            </article>
+            <article class="how-card">
+              <span class="how-num">4</span>
+              <h3>Perbaiki dari umpan balik</h3>
+              <p>
+                Jawaban belum tepat tidak mengurangi poin. Baca alasan, lalu kembali ke materi bila
+                perlu.
+              </p>
+            </article>
+          </div>
+        </section>
+
+        <aside class="callout home-callout">
+          <strong>Batasan media:</strong> SheetPintar tidak menggantikan penjelasan guru, praktik
+          laboratorium, atau tutor sebaya. Media ini adalah pendamping belajar mandiri yang terarah.
+        </aside>
       </section>
 
-      <section class="home-section" aria-labelledby="home-topics-title">
-        <div class="section-head">
+      <!-- MATERI -->
+      <section id="view-materi" class="view" aria-labelledby="materi-title" hidden>
+        <div class="page-head">
+          <p class="eyebrow eyebrow-dark">Materi</p>
+          <h1 id="materi-title">Empat topik Berpikir Komputasional</h1>
+          <p class="page-lead">
+            Setiap topik berisi ringkasan konsep, contoh bertahap, kesalahan umum, dan latihan.
+            Materi dapat dibaca ulang kapan saja.
+          </p>
+        </div>
+        <div id="topic-grid" class="topic-grid"></div>
+      </section>
+
+      <!-- DETAIL TOPIK -->
+      <section id="view-topik" class="view" aria-labelledby="topik-title" hidden>
+        <div class="back-row">
+          <button class="btn btn-outline btn-sm" type="button" data-action="back-topics">
+            &larr; Kembali ke peta topik
+          </button>
+        </div>
+        <div id="topic-detail"></div>
+      </section>
+
+      <!-- LATIHAN -->
+      <section id="view-latihan" class="view" aria-labelledby="latihan-title" hidden>
+        <div class="page-head">
+          <p class="eyebrow eyebrow-dark">Latihan</p>
+          <h1 id="latihan-title">Latihan formatif</h1>
+          <p class="page-lead">
+            Jawaban benar menambah 1 poin; jawaban belum tepat tidak mengurangi poin. Setiap soal
+            hanya dihitung sekali untuk rekap.
+          </p>
+        </div>
+
+        <div id="practice-setup" class="card">
+          <h2>Mulai latihan</h2>
+          <div class="identity-bar">
+            <p id="identity-display">Identitas belajar: belum diisi.</p>
+            <button class="btn btn-outline btn-sm" type="button" data-action="open-identity">
+              Isi / ubah identitas
+            </button>
+          </div>
+          <p class="muted">
+            Pilih cakupan soal. Enam belas soal tersedia, empat untuk setiap topik.
+          </p>
+          <fieldset class="mode-fieldset">
+            <legend>Cakupan latihan</legend>
+            <label class="radio-row"
+              ><input type="radio" name="practice-mode" value="mixed" checked /> Campur semua
+              topik</label
+            >
+            <label class="radio-row"
+              ><input type="radio" name="practice-mode" value="single" /> Satu topik</label
+            >
+          </fieldset>
+          <label class="select-row" for="practice-topic"
+            >Topik
+            <select id="practice-topic" disabled></select>
+          </label>
+          <button class="btn btn-primary" type="button" data-action="start-practice">
+            Mulai latihan
+          </button>
+        </div>
+
+        <div id="practice-quiz" class="card" aria-live="polite" hidden></div>
+        <div id="practice-summary" class="card" role="status" aria-live="polite" hidden></div>
+      </section>
+
+      <!-- REKAP -->
+      <section id="view-rekap" class="view" aria-labelledby="rekap-title" hidden>
+        <div class="page-head">
+          <p class="eyebrow eyebrow-dark">Rekap</p>
+          <h1 id="rekap-title">Progres belajar</h1>
+          <p class="page-lead">
+            Rekap ini digunakan untuk menentukan topik yang perlu diulang. Tidak ada papan peringkat
+            publik.
+          </p>
+        </div>
+        <div id="rekap-content"></div>
+      </section>
+
+      <!-- PANDUAN GURU -->
+      <section id="view-guru" class="view" aria-labelledby="guru-title" hidden>
+        <div class="page-head">
+          <p class="eyebrow eyebrow-dark">Panduan Guru</p>
+          <h1 id="guru-title">Menggunakan SheetPintar di kelas</h1>
+          <p class="page-lead">
+            Petunjuk pelaksanaan, aturan skor, batasan prototipe, dan saran integrasi.
+          </p>
+        </div>
+
+        <div class="guide-grid">
+          <article class="material-card">
+            <h2>Tujuan media</h2>
+            <p>
+              SheetPintar dirancang sebagai pendamping praktik untuk materi logika, flowchart, tipe
+              data, dan variabel. Fokusnya adalah latihan konsep dan penalaran, bukan menggantikan
+              guru.
+            </p>
+            <ul class="plain-list">
+              <li>Mengulang konsep secara mandiri dengan contoh yang runtut.</li>
+              <li>Memberi umpan balik yang menjelaskan alasan jawaban.</li>
+              <li>Membantu siswa mengenali topik yang perlu dipelajari kembali.</li>
+            </ul>
+          </article>
+
+          <article class="material-card">
+            <h2>Alur penggunaan di kelas</h2>
+            <ol class="plain-list">
+              <li>
+                <strong>Penguatan materi:</strong> siswa membuka ringkasan dan contoh per topik.
+              </li>
+              <li>
+                <strong>Latihan formatif:</strong> siswa mengerjakan empat soal per topik atau
+                campuran.
+              </li>
+              <li>
+                <strong>Diskusi:</strong> siswa membahas alasan jawaban dengan tutor sebaya atau
+                guru.
+              </li>
+              <li><strong>Rekap:</strong> guru melihat topik yang perlu dijelaskan kembali.</li>
+            </ol>
+          </article>
+
+          <article class="material-card">
+            <h2>Aturan skor dan umpan balik</h2>
+            <ul class="plain-list">
+              <li>
+                Jawaban benar: skor bertambah 1 poin, status <strong>Benar</strong> dan pembahasan
+                ditampilkan.
+              </li>
+              <li>
+                Jawaban belum tepat: skor tidak bertambah, kunci jawaban dan alasan ditampilkan.
+              </li>
+              <li>Setiap soal hanya dihitung sekali pada rekap (hasil terbaik per soal).</li>
+              <li>
+                Rekap menampilkan jumlah soal dijawab, jumlah benar, dan saran topik penguatan.
+              </li>
+            </ul>
+          </article>
+
+          <article class="material-card">
+            <h2>Batasan prototipe</h2>
+            <ul class="plain-list">
+              <li>
+                Skor bersifat formatif, bukan penilaian akhir. Tes hasil belajar tetap disusun guru
+                secara terpisah.
+              </li>
+              <li>
+                Hasil latihan disimpan di perangkat ini saja (penyimpanan lokal peramban), tanpa
+                nama siswa.
+              </li>
+              <li>
+                Prototipe tidak dirancang menyimpan data sensitif. Untuk uji coba, gunakan identitas
+                minimum dan minta izin sekolah.
+              </li>
+              <li>
+                Koneksi dan perangkat yang tidak stabil dapat diantisipasi dengan workbook atau
+                lembar cetak sebagai alternatif.
+              </li>
+            </ul>
+          </article>
+
+          <article class="material-card">
+            <h2>Saran integrasi</h2>
+            <ul class="plain-list">
+              <li>Gunakan setelah penjelasan singkat guru atau setelah praktik di laboratorium.</li>
+              <li>Minta siswa menuliskan satu alasan dari setiap jawaban yang diperiksa.</li>
+              <li>
+                Gunakan rekap untuk memilih topik yang dibahas ulang, bukan untuk memeringkat siswa.
+              </li>
+              <li>Pasangkan dengan pre-test dan post-test setara yang telah ditinjau guru.</li>
+            </ul>
+          </article>
+
+          <article class="material-card">
+            <h2>Data dan privasi</h2>
+            <p>
+              Progres latihan disimpan pada penyimpanan lokal peramban perangkat yang digunakan.
+              Tombol <strong>Atur ulang progres</strong> pada halaman Rekap menghapus data tersebut.
+              Tidak ada data yang dikirim ke server dan tidak ada nama siswa yang diminta.
+            </p>
+          </article>
+
+          <article class="material-card">
+            <h2>Berkas pendukung</h2>
+            <p>
+              Workbook <code>.xlsx</code> berisi materi, latihan dengan skor otomatis, rekap, dan
+              panduan guru. Dapat dipakai saat koneksi internet terbatas.
+            </p>
+            <div class="toolbar-row">
+              <a class="btn btn-outline btn-sm" href="SheetPintar_Workbook.xlsx" download
+                >Unduh workbook (.xlsx)</a
+              >
+              <button class="btn btn-outline btn-sm" type="button" data-action="print-page">
+                Cetak halaman
+              </button>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div class="footer-about">
+          <p>
+            <strong>SheetPintar</strong> &middot; Prototipe media pembelajaran Informatika kelas X
+            &middot;
+            <a href="https://jinan-code.github.io/sheetpintar/" target="_blank" rel="noopener"
+              >Situs web</a
+            >
+            &middot; <a href="SheetPintar_Workbook.xlsx" download>Workbook offline (.xlsx)</a>
+          </p>
+
+          <p>
+            Dirancang sebagai pendamping praktik, diskusi, dan tutor sebaya. Data latihan tersimpan
+            lokal di perangkat ini.
+          </p>
+        </div>
+        <p class="footer-credit">
+          Dikembangkan oleh <strong>Jinan Ramadhan Atallah</strong> (K3524086)<br />Pendidikan
+          Teknik Informatika dan Komputer, FKIP UNS
+        </p>
+      </div>
+    </footer>
+
+    <!-- Dialog identitas belajar -->
+    <dialog id="identity-dialog" class="identity-dialog" aria-labelledby="identity-title">
+      <form id="identity-form" class="identity-form" novalidate>
+        <div class="dialog-head">
           <div>
-            <p class="eyebrow eyebrow-dark">Empat topik inti</p>
-            <h2 id="home-topics-title">Pilih topik yang ingin dipelajari</h2>
+            <p class="eyebrow eyebrow-dark">Identitas Belajar</p>
+            <h2 id="identity-title">Siapa yang belajar?</h2>
           </div>
-          <button class="btn btn-outline btn-sm" type="button" data-nav="materi">Lihat semua materi</button>
+          <button
+            class="icon-btn"
+            type="button"
+            data-action="skip-identity"
+            aria-label="Tutup dialog identitas"
+          >
+            &times;
+          </button>
         </div>
-        <div id="home-topics" class="chip-grid"></div>
-      </section>
-
-      <section class="home-section" aria-labelledby="how-title">
-        <div class="section-head">
-          <div>
-            <p class="eyebrow eyebrow-dark">Cara kerja</p>
-            <h2 id="how-title">Satu alur yang konsisten di setiap topik</h2>
-          </div>
-        </div>
-        <div class="how-grid">
-          <article class="how-card">
-            <span class="how-num">1</span>
-            <h3>Baca konsep</h3>
-            <p>Ringkasan singkat, istilah penting, dan kesalahan umum yang perlu diantisipasi.</p>
-          </article>
-          <article class="how-card">
-            <span class="how-num">2</span>
-            <h3>Amati contoh</h3>
-            <p>Langkah demi langkah, termasuk flowchart, agar hubungan antarlangkah terlihat jelas.</p>
-          </article>
-          <article class="how-card">
-            <span class="how-num">3</span>
-            <h3>Kerjakan latihan</h3>
-            <p>Soal pilihan ganda per topik atau campuran. Jawaban benar menambah 1 poin.</p>
-          </article>
-          <article class="how-card">
-            <span class="how-num">4</span>
-            <h3>Perbaiki dari umpan balik</h3>
-            <p>Jawaban belum tepat tidak mengurangi poin. Baca alasan, lalu kembali ke materi bila perlu.</p>
-          </article>
-        </div>
-      </section>
-
-      <aside class="callout home-callout">
-        <strong>Batasan media:</strong> SheetPintar tidak menggantikan penjelasan guru, praktik laboratorium, atau tutor sebaya. Media ini adalah pendamping belajar mandiri yang terarah.
-      </aside>
-    </section>
-
-    <!-- MATERI -->
-    <section id="view-materi" class="view" aria-labelledby="materi-title" hidden>
-      <div class="page-head">
-        <p class="eyebrow eyebrow-dark">Materi</p>
-        <h1 id="materi-title">Empat topik Berpikir Komputasional</h1>
-        <p class="page-lead">Setiap topik berisi ringkasan konsep, contoh bertahap, kesalahan umum, dan latihan. Materi dapat dibaca ulang kapan saja.</p>
-      </div>
-      <div id="topic-grid" class="topic-grid"></div>
-    </section>
-
-    <!-- DETAIL TOPIK -->
-    <section id="view-topik" class="view" aria-labelledby="topik-title" hidden>
-      <div class="back-row">
-        <button class="btn btn-outline btn-sm" type="button" data-action="back-topics">&larr; Kembali ke peta topik</button>
-      </div>
-      <div id="topic-detail"></div>
-    </section>
-
-    <!-- LATIHAN -->
-    <section id="view-latihan" class="view" aria-labelledby="latihan-title" hidden>
-      <div class="page-head">
-        <p class="eyebrow eyebrow-dark">Latihan</p>
-        <h1 id="latihan-title">Latihan formatif</h1>
-        <p class="page-lead">Jawaban benar menambah 1 poin; jawaban belum tepat tidak mengurangi poin. Setiap soal hanya dihitung sekali untuk rekap.</p>
-      </div>
-
-      <div id="practice-setup" class="card">
-        <h2>Mulai latihan</h2>
-        <div class="identity-bar">
-          <p id="identity-display">Identitas belajar: belum diisi.</p>
-          <button class="btn btn-outline btn-sm" type="button" data-action="open-identity">Isi / ubah identitas</button>
-        </div>
-        <p class="muted">Pilih cakupan soal. Enam belas soal tersedia, empat untuk setiap topik.</p>
-        <fieldset class="mode-fieldset">
-          <legend>Cakupan latihan</legend>
-          <label class="radio-row"><input type="radio" name="practice-mode" value="mixed" checked> Campur semua topik</label>
-          <label class="radio-row"><input type="radio" name="practice-mode" value="single"> Satu topik</label>
-        </fieldset>
-        <label class="select-row" for="practice-topic">Topik
-          <select id="practice-topic" disabled></select>
+        <p class="muted">
+          Masukkan nama panggilan dan kode kelas (opsional). Data hanya disimpan di perangkat ini
+          dan tidak dikirim ke server.
+        </p>
+        <label class="text-row" for="identity-name"
+          >Nama panggilan
+          <input
+            id="identity-name"
+            type="text"
+            maxlength="40"
+            autocomplete="nickname"
+            placeholder="Contoh: Sari"
+          />
         </label>
-        <button class="btn btn-primary" type="button" data-action="start-practice">Mulai latihan</button>
-      </div>
-
-      <div id="practice-quiz" class="card" aria-live="polite" hidden></div>
-      <div id="practice-summary" class="card" role="status" aria-live="polite" hidden></div>
-    </section>
-
-    <!-- REKAP -->
-    <section id="view-rekap" class="view" aria-labelledby="rekap-title" hidden>
-      <div class="page-head">
-        <p class="eyebrow eyebrow-dark">Rekap</p>
-        <h1 id="rekap-title">Progres belajar</h1>
-        <p class="page-lead">Rekap ini digunakan untuk menentukan topik yang perlu diulang. Tidak ada papan peringkat publik.</p>
-      </div>
-      <div id="rekap-content"></div>
-    </section>
-
-    <!-- PANDUAN GURU -->
-    <section id="view-guru" class="view" aria-labelledby="guru-title" hidden>
-      <div class="page-head">
-        <p class="eyebrow eyebrow-dark">Panduan Guru</p>
-        <h1 id="guru-title">Menggunakan SheetPintar di kelas</h1>
-        <p class="page-lead">Petunjuk pelaksanaan, aturan skor, batasan prototipe, dan saran integrasi.</p>
-      </div>
-
-      <div class="guide-grid">
-        <article class="material-card">
-          <h2>Tujuan media</h2>
-          <p>SheetPintar dirancang sebagai pendamping praktik untuk materi logika, flowchart, tipe data, dan variabel. Fokusnya adalah latihan konsep dan penalaran, bukan menggantikan guru.</p>
-          <ul class="plain-list">
-            <li>Mengulang konsep secara mandiri dengan contoh yang runtut.</li>
-            <li>Memberi umpan balik yang menjelaskan alasan jawaban.</li>
-            <li>Membantu siswa mengenali topik yang perlu dipelajari kembali.</li>
-          </ul>
-        </article>
-
-        <article class="material-card">
-          <h2>Alur penggunaan di kelas</h2>
-          <ol class="plain-list">
-            <li><strong>Penguatan materi:</strong> siswa membuka ringkasan dan contoh per topik.</li>
-            <li><strong>Latihan formatif:</strong> siswa mengerjakan empat soal per topik atau campuran.</li>
-            <li><strong>Diskusi:</strong> siswa membahas alasan jawaban dengan tutor sebaya atau guru.</li>
-            <li><strong>Rekap:</strong> guru melihat topik yang perlu dijelaskan kembali.</li>
-          </ol>
-        </article>
-
-        <article class="material-card">
-          <h2>Aturan skor dan umpan balik</h2>
-          <ul class="plain-list">
-            <li>Jawaban benar: skor bertambah 1 poin, status <strong>Benar</strong> dan pembahasan ditampilkan.</li>
-            <li>Jawaban belum tepat: skor tidak bertambah, kunci jawaban dan alasan ditampilkan.</li>
-            <li>Setiap soal hanya dihitung sekali pada rekap (hasil terbaik per soal).</li>
-            <li>Rekap menampilkan jumlah soal dijawab, jumlah benar, dan saran topik penguatan.</li>
-          </ul>
-        </article>
-
-        <article class="material-card">
-          <h2>Batasan prototipe</h2>
-          <ul class="plain-list">
-            <li>Skor bersifat formatif, bukan penilaian akhir. Tes hasil belajar tetap disusun guru secara terpisah.</li>
-            <li>Hasil latihan disimpan di perangkat ini saja (penyimpanan lokal peramban), tanpa nama siswa.</li>
-            <li>Prototipe tidak dirancang menyimpan data sensitif. Untuk uji coba, gunakan identitas minimum dan minta izin sekolah.</li>
-            <li>Koneksi dan perangkat yang tidak stabil dapat diantisipasi dengan workbook atau lembar cetak sebagai alternatif.</li>
-          </ul>
-        </article>
-
-        <article class="material-card">
-          <h2>Saran integrasi</h2>
-          <ul class="plain-list">
-            <li>Gunakan setelah penjelasan singkat guru atau setelah praktik di laboratorium.</li>
-            <li>Minta siswa menuliskan satu alasan dari setiap jawaban yang diperiksa.</li>
-            <li>Gunakan rekap untuk memilih topik yang dibahas ulang, bukan untuk memeringkat siswa.</li>
-            <li>Pasangkan dengan pre-test dan post-test setara yang telah ditinjau guru.</li>
-          </ul>
-        </article>
-
-        <article class="material-card">
-          <h2>Data dan privasi</h2>
-          <p>Progres latihan disimpan pada penyimpanan lokal peramban perangkat yang digunakan. Tombol <strong>Atur ulang progres</strong> pada halaman Rekap menghapus data tersebut. Tidak ada data yang dikirim ke server dan tidak ada nama siswa yang diminta.</p>
-        </article>
-
-        <article class="material-card">
-          <h2>Berkas pendukung</h2>
-          <p>Workbook <code>.xlsx</code> berisi materi, latihan dengan skor otomatis, rekap, dan panduan guru. Dapat dipakai saat koneksi internet terbatas.</p>
-          <div class="toolbar-row">
-            <a class="btn btn-outline btn-sm" href="SheetPintar_Workbook.xlsx" download>Unduh workbook (.xlsx)</a>
-            <button class="btn btn-outline btn-sm" type="button" data-action="print-page">Cetak halaman</button>
-          </div>
-        </article>
-      </div>
-    </section>
-
-  </main>
-
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <div class="footer-about">
-          <p><strong>SheetPintar</strong> &middot; Prototipe media pembelajaran Informatika kelas X &middot; <a href="https://jinan-code.github.io/sheetpintar/" target="_blank" rel="noopener">Situs web</a> &middot; <a href="SheetPintar_Workbook.xlsx" download>Workbook offline (.xlsx)</a></p>
-
-        <p>Dirancang sebagai pendamping praktik, diskusi, dan tutor sebaya. Data latihan tersimpan lokal di perangkat ini.</p>
-      </div>
-      <p class="footer-credit">Dikembangkan oleh <strong>Jinan Ramadhan Atallah</strong> (K3524086)<br>Pendidikan Teknik Informatika dan Komputer, FKIP UNS</p>
-    </div>
-  </footer>
-
-  <!-- Dialog identitas belajar -->
-  <dialog id="identity-dialog" class="identity-dialog" aria-labelledby="identity-title">
-    <form id="identity-form" class="identity-form" novalidate>
-      <div class="dialog-head">
-        <div>
-          <p class="eyebrow eyebrow-dark">Identitas Belajar</p>
-          <h2 id="identity-title">Siapa yang belajar?</h2>
+        <label class="text-row" for="identity-class"
+          >Kode kelas
+          <input
+            id="identity-class"
+            type="text"
+            maxlength="20"
+            autocomplete="off"
+            placeholder="Contoh: X-1"
+          />
+        </label>
+        <div class="dialog-actions">
+          <button class="btn btn-outline" type="button" data-action="skip-identity">Lewati</button>
+          <button class="btn btn-primary" type="submit">Simpan identitas</button>
         </div>
-        <button class="icon-btn" type="button" data-action="skip-identity" aria-label="Tutup dialog identitas">&times;</button>
-      </div>
-      <p class="muted">Masukkan nama panggilan dan kode kelas (opsional). Data hanya disimpan di perangkat ini dan tidak dikirim ke server.</p>
-      <label class="text-row" for="identity-name">Nama panggilan
-        <input id="identity-name" type="text" maxlength="40" autocomplete="nickname" placeholder="Contoh: Sari">
-      </label>
-      <label class="text-row" for="identity-class">Kode kelas
-        <input id="identity-class" type="text" maxlength="20" autocomplete="off" placeholder="Contoh: X-1">
-      </label>
-      <div class="dialog-actions">
-        <button class="btn btn-outline" type="button" data-action="skip-identity">Lewati</button>
-        <button class="btn btn-primary" type="submit">Simpan identitas</button>
-      </div>
-    </form>
-  </dialog>
+      </form>
+    </dialog>
 
-  <!-- Contoh flowchart (dipakai pada topik Flowchart) -->
-  <template id="tpl-flowchart">
-    <figure class="flowchart-figure">
-      <svg viewBox="0 0 560 580" class="flowchart-svg" role="img" aria-labelledby="fc-title fc-desc">
-        <title id="fc-title">Flowchart contoh: menentukan kelulusan</title>
-        <desc id="fc-desc">Alur dimulai, memasukkan nilai, memeriksa apakah nilai lebih besar atau sama dengan tujuh puluh lima. Jika ya, tampilkan Lulus. Jika tidak, tampilkan Belum lulus. Alur berakhir di Selesai.</desc>
-        <defs>
-          <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-            <path d="M0,0 L10,5 L0,10 z" class="arrow-head"></path>
-          </marker>
-        </defs>
+    <!-- Contoh flowchart (dipakai pada topik Flowchart) -->
+    <template id="tpl-flowchart">
+      <figure class="flowchart-figure">
+        <svg
+          viewBox="0 0 560 580"
+          class="flowchart-svg"
+          role="img"
+          aria-labelledby="fc-title fc-desc"
+        >
+          <title id="fc-title">Flowchart contoh: menentukan kelulusan</title>
+          <desc id="fc-desc">
+            Alur dimulai, memasukkan nilai, memeriksa apakah nilai lebih besar atau sama dengan
+            tujuh puluh lima. Jika ya, tampilkan Lulus. Jika tidak, tampilkan Belum lulus. Alur
+            berakhir di Selesai.
+          </desc>
+          <defs>
+            <marker
+              id="arrow"
+              viewBox="0 0 10 10"
+              refX="9"
+              refY="5"
+              markerWidth="7"
+              markerHeight="7"
+              orient="auto-start-reverse"
+            >
+              <path d="M0,0 L10,5 L0,10 z" class="arrow-head"></path>
+            </marker>
+          </defs>
 
-        <g class="fc-shape fc-terminator">
-          <rect x="220" y="16" width="120" height="44" rx="22"></rect>
-          <text x="280" y="43">Mulai</text>
-        </g>
+          <g class="fc-shape fc-terminator">
+            <rect x="220" y="16" width="120" height="44" rx="22"></rect>
+            <text x="280" y="43">Mulai</text>
+          </g>
 
-        <line x1="280" y1="60" x2="280" y2="98" class="fc-line" marker-end="url(#arrow)"></line>
+          <line x1="280" y1="60" x2="280" y2="98" class="fc-line" marker-end="url(#arrow)"></line>
 
-        <g class="fc-shape fc-io">
-          <polygon points="200,100 380,100 360,148 180,148"></polygon>
-          <text x="280" y="129">Input nilai</text>
-        </g>
+          <g class="fc-shape fc-io">
+            <polygon points="200,100 380,100 360,148 180,148"></polygon>
+            <text x="280" y="129">Input nilai</text>
+          </g>
 
-        <line x1="280" y1="148" x2="280" y2="188" class="fc-line" marker-end="url(#arrow)"></line>
+          <line x1="280" y1="148" x2="280" y2="188" class="fc-line" marker-end="url(#arrow)"></line>
 
-        <g class="fc-shape fc-decision">
-          <polygon points="280,190 410,250 280,310 150,250"></polygon>
-          <text x="280" y="255">nilai &ge; 75?</text>
-        </g>
+          <g class="fc-shape fc-decision">
+            <polygon points="280,190 410,250 280,310 150,250"></polygon>
+            <text x="280" y="255">nilai &ge; 75?</text>
+          </g>
 
-        <path d="M150,250 H120 V358" class="fc-line" marker-end="url(#arrow)"></path>
-        <text x="138" y="240" text-anchor="end" class="fc-label">Ya</text>
+          <path d="M150,250 H120 V358" class="fc-line" marker-end="url(#arrow)"></path>
+          <text x="138" y="240" text-anchor="end" class="fc-label">Ya</text>
 
-        <path d="M410,250 H440 V358" class="fc-line" marker-end="url(#arrow)"></path>
-        <text x="422" y="240" text-anchor="start" class="fc-label">Tidak</text>
+          <path d="M410,250 H440 V358" class="fc-line" marker-end="url(#arrow)"></path>
+          <text x="422" y="240" text-anchor="start" class="fc-label">Tidak</text>
 
-        <g class="fc-shape">
-          <rect x="40" y="360" width="160" height="52" rx="8"></rect>
-          <text x="120" y="382">Tampilkan</text>
-          <text x="120" y="400">&ldquo;Lulus&rdquo;</text>
-        </g>
+          <g class="fc-shape">
+            <rect x="40" y="360" width="160" height="52" rx="8"></rect>
+            <text x="120" y="382">Tampilkan</text>
+            <text x="120" y="400">&ldquo;Lulus&rdquo;</text>
+          </g>
 
-        <g class="fc-shape">
-          <rect x="360" y="360" width="160" height="52" rx="8"></rect>
-          <text x="440" y="382">Tampilkan</text>
-          <text x="440" y="400">&ldquo;Belum lulus&rdquo;</text>
-        </g>
+          <g class="fc-shape">
+            <rect x="360" y="360" width="160" height="52" rx="8"></rect>
+            <text x="440" y="382">Tampilkan</text>
+            <text x="440" y="400">&ldquo;Belum lulus&rdquo;</text>
+          </g>
 
-        <path d="M120,412 V470 H280" class="fc-line"></path>
-        <path d="M440,412 V470 H280" class="fc-line"></path>
-        <line x1="280" y1="470" x2="280" y2="498" class="fc-line" marker-end="url(#arrow)"></line>
+          <path d="M120,412 V470 H280" class="fc-line"></path>
+          <path d="M440,412 V470 H280" class="fc-line"></path>
+          <line x1="280" y1="470" x2="280" y2="498" class="fc-line" marker-end="url(#arrow)"></line>
 
-        <g class="fc-shape fc-terminator">
-          <rect x="220" y="500" width="120" height="44" rx="22"></rect>
-          <text x="280" y="527">Selesai</text>
-        </g>
-      </svg>
-      <figcaption>Gambar: contoh flowchart keputusan untuk menentukan kelulusan. Cabang <strong>Ya</strong> dan <strong>Tidak</strong> diberi label dan menuju langkah yang berbeda.</figcaption>
-    </figure>
-  </template>
+          <g class="fc-shape fc-terminator">
+            <rect x="220" y="500" width="120" height="44" rx="22"></rect>
+            <text x="280" y="527">Selesai</text>
+          </g>
+        </svg>
+        <figcaption>
+          Gambar: contoh flowchart keputusan untuk menentukan kelulusan. Cabang
+          <strong>Ya</strong> dan <strong>Tidak</strong> diberi label dan menuju langkah yang
+          berbeda.
+        </figcaption>
+      </figure>
+    </template>
 
-  <script src="data.js"></script>
-  <script src="app.js"></script>
-</body>
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+    <script>
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('sw.js').catch(() => {});
+        });
+      }
+    </script>
+  </body>
 </html>

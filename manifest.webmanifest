@@ -1,0 +1,21 @@
+{
+  "name": "SheetPintar",
+  "short_name": "SheetPintar",
+  "description": "Media pembelajaran interaktif Berpikir Komputasional kelas X: logika, flowchart, tipe data, variabel.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f4f7fa",
+  "theme_color": "#14324f",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": ["education"],
+  "lang": "id",
+  "dir": "ltr"
+}
