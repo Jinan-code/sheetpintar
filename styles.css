@@ -873,8 +873,7 @@ code {
 }
 .identity-dialog::backdrop { background: rgba(14, 36, 56, 0.55); backdrop-filter: blur(2px); }
 .identity-form { padding: 26px 28px; }
-.identity-form.compact { padding: 0; }
-.identity-form.compact .text-row { margin-bottom: 10px; }.dialog-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.dialog-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
 .dialog-head h2 { margin: 2px 0 8px; font-size: 1.35rem; }
 .icon-btn {
   flex: 0 0 auto;
