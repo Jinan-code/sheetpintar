@@ -44,8 +44,7 @@ html { scroll-behavior: smooth; }
 
 body {
   margin: 0;
-  background: linear-gradient(180deg, #0a0a0a 0%, #1a1a1a 40%, #0f0f0f 100%);
-  background-attachment: fixed;
+  background: #1a0f14 url('bg.jpg') center/cover no-repeat fixed;
   color: var(--ink);
   font-family: var(--font);
   line-height: 1.6;
