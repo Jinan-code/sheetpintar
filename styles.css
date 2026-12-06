@@ -145,6 +145,21 @@ button { font-family: inherit; }
 }
 .main-nav::-webkit-scrollbar { display: none; }
 
+.header-identity {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+.header-identity-name {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--muted);
+  max-width: 160px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
 .nav-btn {
   appearance: none;
   border: 0;

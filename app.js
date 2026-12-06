@@ -93,6 +93,11 @@
     if (homeNameInput) { homeNameInput.value = identity.name; }
     var homeClassInput = $('#home-identity-class');
     if (homeClassInput) { homeClassInput.value = identity.classCode; }
+
+    var headerName = $('#header-identity-name');
+    if (headerName) {
+      headerName.textContent = identityLabel() ? identityLabel() : 'Belum diisi';
+    }
   }
 
   function openIdentity() {
