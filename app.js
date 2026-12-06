@@ -236,6 +236,48 @@
     }).join('');
   }
 
+  function renderHomeProgress() {
+    var el = $('#home-progress');
+    if (!el) { return; }
+    var rows = TOPICS.map(function (t) {
+      var answered = 0;
+      var correct = 0;
+      t.questions.forEach(function (q) {
+        var rec = progress[q.id];
+        if (rec && rec.attempts > 0) {
+          answered += 1;
+          if (rec.correct) { correct += 1; }
+        }
+      });
+      return { topic: t, answered: answered, correct: correct };
+    });
+    var total = ALL_QUESTIONS.length;
+    var answeredAll = rows.reduce(function (a, r) { return a + r.answered; }, 0);
+    var correctAll = rows.reduce(function (a, r) { return a + r.correct; }, 0);
+    var pct = total ? Math.round((correctAll / total) * 100) : 0;
+
+    var topicLines = rows.map(function (r) {
+      var status = r.answered === 0 ? 'Belum dicoba' : (r.correct + '/' + r.topic.questions.length + ' benar');
+      return '' +
+        '<div class="home-progress-row">' +
+          '<span class="home-progress-name">' + esc(r.topic.name) + '</span>' +
+          '<span class="home-progress-status">' + status + '</span>' +
+        '</div>';
+    }).join('');
+
+    el.innerHTML = '' +
+      '<div class="rekap-hero">' +
+        '<div class="stat-card"><p class="stat-value">' + correctAll + '</p><p class="stat-label">Jawaban benar</p></div>' +
+        '<div class="stat-card"><p class="stat-value">' + answeredAll + '</p><p class="stat-label">Soal dijawab</p></div>' +
+        '<div class="stat-card"><p class="stat-value">' + pct + '%</p><p class="stat-label">Pencapaian</p></div>' +
+      '</div>' +
+      '<div class="home-progress-list">' + topicLines + '</div>' +
+      '<div class="toolbar-row">' +
+        '<button class="btn btn-outline btn-sm" type="button" data-nav="rekap">Lihat rekap lengkap</button>' +
+        '<button class="btn btn-primary btn-sm" type="button" data-action="start-mixed">Latihan campuran</button>' +
+      '</div>';
+  }
+
   function renderTopicGrid() {
     var grid = $('#topic-grid');
     if (!grid) { return; }
@@ -489,6 +531,7 @@
     if (correct) { rec.correct = true; }
     progress[q.id] = rec;
     saveProgress();
+    renderHomeProgress();
   }
 
   function checkAnswer() {
@@ -740,6 +783,7 @@
           progress = {};
           saveProgress();
           renderRekap();
+          renderHomeProgress();
         }
         break;
       case 'export-csv':
@@ -793,6 +837,7 @@
   /* ---------- Inisialisasi ---------- */
 
   renderHomeTopics();
+  renderHomeProgress();
   renderTopicGrid();
   populateTopicSelect();
   refreshIdentityUi();
