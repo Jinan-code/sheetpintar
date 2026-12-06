@@ -782,22 +782,6 @@
     });
   }
 
-  var homeIdentityForm = $('#home-identity-form');
-  if (homeIdentityForm) {
-    homeIdentityForm.addEventListener('submit', function (e) {
-      e.preventDefault();
-      var nameInput = $('#home-identity-name');
-      var classInput = $('#home-identity-class');
-      identity = {
-        name: nameInput ? nameInput.value.trim().slice(0, 40) : '',
-        classCode: classInput ? classInput.value.trim().slice(0, 20) : ''
-      };
-      saveIdentity();
-      refreshIdentityUi();
-      if (state.view === 'rekap') { renderRekap(); }
-      if (state.quiz) { renderQuestion(); }
-    });
-  }
 
   var identityDialog = $('#identity-dialog');
   if (identityDialog) {
